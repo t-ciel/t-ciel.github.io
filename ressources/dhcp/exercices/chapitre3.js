@@ -1,7 +1,8 @@
 import {createEngine} from 'https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/r2d3-core.js';
 
+import {allocateInterfaceMac} from 'https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/mac-address-v1.js';
+
 const ROOT='192.168.10.';
-const MAC='02-52-32-44-33-20';
 const byId=id=>document.getElementById(id);
 function makeScenario(kind){
  const exclusion=kind==='exclusion';
@@ -31,7 +32,7 @@ function makeScenario(kind){
   objects.push({id,kind:'pc-windows',name:'PC '+i,
    ports:[{id:'eth0',type:'rj45'}],
    config:{ipv4:{interfaceId:'eth0',mode:'dhcp',address:null,prefix:null,lease:null},
-    networkOptions:{gateway:null,dns:[]},macAddress:'02-52-32-44-33-'+String(i).padStart(2,'0')},runtime:{}});
+    networkOptions:{gateway:null,dns:[]}},runtime:{}});
   links.push({id:'link-'+id,kind:'ethernet-cable',
    endpoints:[{objectId:id,portId:'eth0'},{objectId:'switch',portId:String(i)}],connected:true});
  }
@@ -39,16 +40,23 @@ function makeScenario(kind){
   objects.push({id:'tpe',kind:'payment-terminal',name:'Terminal de paiement',
    ports:[{id:'wifi0',type:'rj45'}],
    config:{ipv4:{interfaceId:'wifi0',mode:'dhcp',address:null,prefix:null,lease:null},
-    networkOptions:{gateway:null,dns:[]},macAddress:MAC},runtime:{}});
+    networkOptions:{gateway:null,dns:[]}},runtime:{}});
   // Lien logique simplifié : R2D3 ne simule pas de protocole radio Wi-Fi.
   links.push({id:'link-tpe',kind:'ethernet-cable',
    endpoints:[{objectId:'tpe',portId:'wifi0'},{objectId:'switch',portId:'8'}],connected:false});
  }
+ const occupied=new Set();
+ for(const o of objects){
+  if(!o.config?.ipv4)continue;
+  const mac=allocateInterfaceMac({manufacturer:o.manufacturer,assetId:o.id,interfaceId:o.config.ipv4.interfaceId,occupied});
+  o.config.macAddress=mac;occupied.add(mac);
+ }
  return {format:'r2d3-scenario',schemaVersion:1,scenarioId:'cours-dhcp-'+kind,
   scenarioVersion:'1.0.0',capabilities:{network:true},objects,links};
 }
-function html(kind){
+function html(kind,scenario){
  const exclusion=kind==='exclusion';
+ const tpeMac=scenario.objects.find(o=>o.id==='tpe')?.config.macAddress;
  const title=exclusion?'Exercice 1 : le robot industriel':'Exercice 2 : le terminal de paiement';
  const situation=exclusion
   ? 'Dans une usine automobile, un robot fonctionne avec une adresse IP fixe. Modifier son adressage obligerait à interrompre la production. Ton rôle : éviter qu’un PC reçoive cette adresse par DHCP.'
@@ -58,7 +66,7 @@ function html(kind){
   '<div class="dhcp-admin-facts">'+
   (exclusion?'<p><strong>Robot :</strong> IP fixe <code>192.168.10.105</code>. Sa configuration ne doit pas être modifiée.</p>':
    '<p><strong>Adresse attendue par le pare-feu :</strong> <code>192.168.10.120</code>.</p>'+
-   '<details><summary>Fiche technique du TPE</summary><p>Mode IPv4 : DHCP</p><p>Adresse MAC de l’interface utilisée au bureau : <code>'+MAC+'</code>.</p></details>')+
+   '<details><summary>Fiche technique du TPE</summary><p>Mode IPv4 : DHCP</p><p>Adresse MAC de l’interface utilisée au bureau : <code>'+tpeMac+'</code>.</p></details>')+
   '<p><strong>Serveur DHCP :</strong> réseau <code>192.168.10.0/24</code>, plage <code>192.168.10.100</code> à <code>192.168.10.150</code>.</p></div>'+
   '<div class="dhcp-admin-work"><h5>1. Configurer le serveur DHCP</h5>'+
   '<form class="dhcp-admin-form">'+
@@ -83,7 +91,8 @@ function html(kind){
 function mount(kind,id){
  const root=byId(id),exclusion=kind==='exclusion';
  if(!root)return;
- root.innerHTML=html(kind);
+ const scenario=makeScenario(kind);
+ root.innerHTML=html(kind,scenario);
  const get=q=>root.querySelector(q);
  let engine,sequence,rounds,requests,moved,departure,observed;
  const snapshot=()=>engine.getSnapshot();
@@ -167,7 +176,7 @@ function mount(kind,id){
   refresh();
  }
  function reset(){
-  engine=createEngine(makeScenario(kind));sequence=0;rounds={first:false,second:false,firstObserved:false,secondObserved:false};
+  engine=createEngine(structuredClone(scenario));sequence=0;rounds={first:false,second:false,firstObserved:false,secondObserved:false};
   requests=new Set();departure=false;observed=false;
   get('.dhcp-admin-form').reset();
   get('.dhcp-admin-save').textContent='';
@@ -206,8 +215,9 @@ function mount(kind,id){
     :!valid?'Vérifie les attributions : l’adresse du robot a été distribuée.'
     :'Vérification réussie : l’adresse fixe du robot est exclue et les six baux la respectent.';
   }else{
-   const reservation=p.reservations.some(r=>r.mac.toUpperCase()===MAC&&r.address===ROOT+'120');
-   const current=leases.some(r=>r.clientId==='tpe'&&r.mac?.toUpperCase()===MAC&&r.address===ROOT+'120');
+   const tpeMac=snapshot().objectsById.tpe.config.macAddress.toUpperCase();
+   const reservation=p.reservations.some(r=>r.mac.toUpperCase()===tpeMac&&r.address===ROOT+'120');
+   const current=leases.some(r=>r.clientId==='tpe'&&r.mac?.toUpperCase()===tpeMac&&r.address===ROOT+'120');
    passed=reservation&&rounds.first&&rounds.second&&rounds.firstObserved&&rounds.secondObserved&&current;
    feedback=!reservation?'La configuration du serveur ne correspond pas encore à la fiche technique du TPE.'
     :!rounds.firstObserved?'Fais revenir le terminal et demande une adresse DHCP.'

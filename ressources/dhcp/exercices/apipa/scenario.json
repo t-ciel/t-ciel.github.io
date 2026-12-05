@@ -18,7 +18,7 @@
         }
       ],
       "config": {
-        "macAddress": "48-21-0B-5F-8C-90",
+        "macAddress": "02-00-03-83-B0-29",
         "ipv4": {
           "interfaceId": "eth0",
           "mode": "dhcp",
@@ -107,7 +107,8 @@
             "192.168.30.2"
           ],
           "leaseSeconds": 86400
-        }
+        },
+        "macAddress": "02-00-03-32-B8-58"
       }
     }
   ],
