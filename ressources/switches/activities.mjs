@@ -61,9 +61,8 @@ function mountActivity(root){
   }
   feedback.textContent=correct+" / "+fields.length+" réponses correctes."+(answered<fields.length?" Complète les réponses manquantes.":correct===fields.length?" Bien joué !":" Reviens aux manipulations pour vérifier les résultats.");
  };
- const panel=root.closest("details.chapter");
- if(panel.open)reset();
- else panel.addEventListener("toggle",()=>{if(panel.open&&!model)reset();});
+ const panel=root.closest("details.chapter"),sub=root.closest("details.subchapter");
+ const ensure=()=>{if(panel.open&&(!sub||sub.open)&&!model)reset();};panel.addEventListener("toggle",ensure);sub?.addEventListener("toggle",ensure);ensure();
 }
 for(const root of document.querySelectorAll("[data-activity]"))mountActivity(root);
 
