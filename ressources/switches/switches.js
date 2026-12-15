@@ -1,6 +1,7 @@
 /* Cours Switches : présentation et animation pédagogique uniquement. */
 "use strict";
 document.addEventListener("DOMContentLoaded",()=>{
+ document.querySelectorAll('details[name]').forEach(panel=>panel.addEventListener("toggle",()=>{if(!panel.open)return;document.querySelectorAll('details[name="'+panel.name+'"]').forEach(other=>{if(other!==panel)other.open=false;});}));
  const presentation=document.getElementById("presentation");
  presentation.addEventListener("click",()=>{const enabled=document.body.classList.toggle("presentation");presentation.setAttribute("aria-pressed",String(enabled));presentation.title=enabled?"Quitter la projection":"Activer la projection";presentation.setAttribute("aria-label",presentation.title);});
  if(window.QCMCore)QCMCore.load("qcm.json").then(data=>{document.querySelectorAll(".qcmcore-host").forEach(host=>QCMCore.bindDetails(host.closest("details"),host,data,host.dataset.quizId));}).catch(error=>{console.error(error);document.querySelectorAll(".qcmcore-host").forEach(host=>host.textContent="Impossible de charger le questionnaire.");});
@@ -16,4 +17,8 @@ document.addEventListener("DOMContentLoaded",()=>{
  const draw=()=>{const s=steps[step];frame.querySelectorAll("[data-path]").forEach(path=>path.classList.toggle("active",s.paths.includes(path.dataset.path)));frame.querySelector("[data-frame-caption]").textContent=s.caption;frame.querySelector("[data-frame-mac]").textContent=s.mac;frame.querySelector("[data-frame-next]").disabled=step===steps.length-1;};
  frame.querySelector("[data-frame-next]").onclick=()=>{if(step<steps.length-1)step++;draw();};
  frame.querySelector("[data-frame-reset]").onclick=()=>{step=0;draw();};draw();
+ const arp=document.getElementById("arp-demo");
+ const arpSteps=[{paths:[],phase:"",caption:"Prêt. Clique sur Étape suivante.",cache:"Vide"},{paths:["in"],phase:"request",caption:"PC 1 demande : qui possède 192.168.10.30 ?",cache:"Vide"},{paths:["outp","outpc"],phase:"request",caption:"Le switch diffuse la requête ARP aux autres ports. PC 2 ne répond pas.",cache:"Vide"},{paths:["reply","back"],phase:"reply",caption:"L’imprimante répond à PC 1 avec son adresse MAC.",cache:"192.168.10.30 : 02:00:00:00:00:30 (exemple)"},{paths:["in","outp"],phase:"reply",caption:"PC 1 connaît maintenant la MAC. Il peut envoyer une trame à l’imprimante.",cache:"192.168.10.30 : 02:00:00:00:00:30 (exemple)"}];
+ let arpIndex=0;const drawArp=()=>{const s=arpSteps[arpIndex];arp.dataset.phase=s.phase;arp.querySelectorAll("[data-arp-path]").forEach(p=>p.classList.toggle("active",s.paths.includes(p.dataset.arpPath)));arp.querySelector("[data-arp-caption]").textContent=s.caption;arp.querySelector("[data-arp-cache]").textContent=s.cache;arp.querySelector("[data-arp-next]").disabled=arpIndex===arpSteps.length-1;};
+ arp.querySelector("[data-arp-next]").onclick=()=>{if(arpIndex<arpSteps.length-1)arpIndex++;drawArp();};arp.querySelector("[data-arp-reset]").onclick=()=>{arpIndex=0;drawArp();};drawArp();
 });
