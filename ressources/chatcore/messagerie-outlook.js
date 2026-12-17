@@ -1,8 +1,8 @@
 /* Laboratoire autonome : ChatCore + véritable Outlook partagé + mail-core R2D3.
  * Pas de DiagCore et aucune modification des composants communs.
  */
-import { connectMailOutlook } from 'https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/mail-outlook-adapter.js';
-import { createMailEngine } from 'https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/mail-core.js';
+import { connectMailOutlook } from 'https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/adapters/mail-outlook-adapter.js';
+import { createMailEngine } from 'https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/mail-core.js';
 
 const outlookHost=document.getElementById('outlook-host');
 const remoteGate=document.getElementById('remote-gate');

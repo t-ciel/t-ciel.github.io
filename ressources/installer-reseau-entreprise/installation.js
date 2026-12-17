@@ -1,4 +1,4 @@
-import {createAssetRegistry} from 'https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/asset-profiles.js';
+import {createAssetRegistry} from 'https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/asset-profiles.js';
 /* Interface pédagogique : utilise le moteur partagé R2D3, sans recopier ses règles. */
 const el=id=>document.getElementById(id);
 const msg=(text,ok)=>{const x=el('r2-result');x.textContent=text;x.classList.remove('good','warn');if(ok!==undefined)x.classList.add(ok?'good':'warn');};
@@ -49,13 +49,10 @@ function redraw(){
 el('r2-connect').addEventListener('click',()=>{
  const a=el('r2-a').value,b=el('r2-b').value;
  if(!a||!b||a===b){msg('Sélectionne deux ports différents et libres.',false);return;}
- const c=reg.createCable({connectors:['rj45-male','rj45-male']});
- if(!c.success){msg(c.message,false);return;}
- let r=reg.connectCableEnd(c.cable.id,0,a);
- if(!r.success){reg.deleteCable(c.cable.id);msg('Extrémité A : '+r.message,false);redraw();return;}
- r=reg.connectCableEnd(c.cable.id,1,b);
- if(!r.success){reg.deleteCable(c.cable.id);msg('Extrémité B : '+r.message,false);redraw();return;}
- redraw();msg('Câble '+c.cable.id+' raccordé. Le moteur R2D3 a validé les deux extrémités.',true);
+ // Transaction native : aucune mutation du registre si une extrémité est refusée.
+ const r=reg.connectNewCable(a,b,['rj45-male','rj45-male']);
+ if(!r.success){msg(r.message,false);redraw();return;}
+ redraw();msg('Câble '+r.cableId+' raccordé. Le moteur R2D3 a validé les deux extrémités.',true);
 });
 el('r2-remove').addEventListener('click',()=>{const c=el('r2-remove-select').value;if(!c)return;const fixed=reg.listCables().slice(0,2).some(x=>x.id===c);if(fixed){msg('Cette liaison permanente est déjà installée et ne doit pas être retirée dans cette mission.',false);return;}const r=reg.deleteCable(c);msg(r.message,r.success);redraw();});
 el('r2-test').addEventListener('click',()=>{

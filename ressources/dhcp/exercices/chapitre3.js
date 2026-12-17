@@ -1,6 +1,6 @@
-import {createEngine} from 'https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/r2d3-core.js';
+import {createEngine} from 'https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/r2d3-core.js';
 
-import {allocateInterfaceMac} from 'https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/mac-address-v1.js';
+import {allocateInterfaceMac} from 'https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/mac-address-v1.js';
 
 const ROOT='192.168.10.';
 const byId=id=>document.getElementById(id);

@@ -1,6 +1,6 @@
 /* Adaptateur pédagogique DNS : tous les résultats et toutes les écritures viennent de R2D3. */
-import {createEngine} from "https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/r2d3-core.js";
-import {formatNslookup,formatTypedNslookup} from "https://chaoli22000bzh.github.io/C2-Lab/shared-ui/v1/nslookup.js";
+import {createEngine} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/r2d3-core.js";
+import {formatNslookup,formatTypedNslookup} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/shared-ui/v1/nslookup.js";
 
 const SCENARIOS="./exercices/zone-r2d3/scenarios.json";
 const PC="pc-dhcp-01", DNS="srv-dns";

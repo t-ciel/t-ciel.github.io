@@ -1,9 +1,9 @@
 /* Adaptateur pédagogique. Câblage, registre, réseau et commandes : composants natifs R2D3. */
-import {createAssetRegistry} from "https://chaoli22000bzh.github.io/R2D3/src/asset-profiles.js";
-import {createAssembly} from "https://chaoli22000bzh.github.io/R2D3/src/assembly-v1.js";
-import {createCablingAdapter} from "https://chaoli22000bzh.github.io/R2D3/src/assembly-cabling-ui-v1.js";
-import {mountCablingFrontpanel} from "https://chaoli22000bzh.github.io/R2D3/assembly-park-demo/shared/cabling-frontpanel.js";
-import {mountAssemblyWindowsNetwork,executeWindowsNetworkCommand} from "https://chaoli22000bzh.github.io/R2D3/src/assembly-windows-network-v1.js";
+import {createAssetRegistry} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/asset-profiles.js";
+import {createAssembly} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/assembly-v1.js";
+import {createCablingAdapter} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/assembly-cabling-ui-v1.js";
+import {mountCablingFrontpanel} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/assembly-park-demo/shared/cabling-frontpanel.js";
+import {mountAssemblyWindowsNetwork,executeWindowsNetworkCommand} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/assembly-windows-network-v1.js";
 
 const ok=result=>{if(!result?.success)throw Error(result?.message??"Action R2D3 refusée");return result;};
 export function buildScenario(chapter){

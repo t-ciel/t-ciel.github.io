@@ -1,7 +1,7 @@
 /* Chapitre 8 : exercice pédagogique avec le véritable moteur mail R2D3 et Outlook partagé.
    Pas de serveur réel, de synchronisation POP/IMAP multi-appareils ni de moteur local. */
-import {createMailEngine} from "https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/mail-core.js";
-import {connectMailOutlook} from "https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/mail-outlook-adapter.js";
+import {createMailEngine} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/mail-core.js";
+import {connectMailOutlook} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/adapters/mail-outlook-adapter.js";
 
 const root=document.getElementById("mail-administration");
 if(root){
@@ -65,7 +65,7 @@ if(root){
  const observer=new MutationObserver(render);
  observer.observe(host,{childList:true,subtree:true,characterData:true});
  try{
-   const response=await fetch("https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/mail-server-scenario.json",{cache:"no-store"});
+   const response=await fetch("https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/scenarios/atelier-mail-admin-v1.json",{cache:"no-store"});
    if(!response.ok)throw Error("Scénario R2D3 non disponible.");
    scenario=await response.json();
    if(scenario.mailServer?.domain!==domain||scenario.accounts?.length)throw Error("Scénario serveur inattendu.");

@@ -1,8 +1,8 @@
-import {createEngine} from "https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/r2d3-core.js";
-import {createPingAnimator} from "https://chaoli22000bzh.github.io/C2-Lab/shared-ui/v1/ping-animation.js";
-import {formatIpconfig} from "https://chaoli22000bzh.github.io/C2-Lab/shared-ui/v1/ipconfig.js";
-import {formatIpconfigAll} from "https://chaoli22000bzh.github.io/C2-Lab/shared-ui/v1/ipconfig-all.js";
-import {formatIpconfigRelease,formatIpconfigRenew} from "https://chaoli22000bzh.github.io/C2-Lab/shared-ui/v1/dhcp-commands.js";
+import {createEngine} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/r2d3-core.js";
+import {createPingAnimator} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/ping-animation-v29.js";
+import {formatIpconfig} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/shared-ui/v1/ipconfig.js";
+import {formatIpconfigAll} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/shared-ui/v1/ipconfig-all.js";
+import {formatIpconfigRelease,formatIpconfigRenew} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/shared-ui/v1/dhcp-commands.js";
 
 // Adaptateur local. DiagCore V1.3 organise le parcours, R2D3 détient l'état du réseau.
 const host=document.getElementById("dhcp-apipa-diagnostic")??document.getElementById("diagnostic");

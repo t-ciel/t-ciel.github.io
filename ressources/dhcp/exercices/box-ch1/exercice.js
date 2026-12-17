@@ -1,7 +1,7 @@
-import {createEngine} from "https://chaoli22000bzh.github.io/C2-Lab/r2d3-v1/r2d3-core.js";
-import {formatIpconfigAll} from "https://chaoli22000bzh.github.io/C2-Lab/shared-ui/v1/ipconfig-all.js";
-import {formatIpconfigRelease,formatIpconfigRenew} from "https://chaoli22000bzh.github.io/C2-Lab/shared-ui/v1/dhcp-commands.js";
-import {createPingAnimator} from "https://chaoli22000bzh.github.io/C2-Lab/shared-ui/v1/ping-animation.js";
+import {createEngine} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/r2d3-core.js";
+import {formatIpconfigAll} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/shared-ui/v1/ipconfig-all.js";
+import {formatIpconfigRelease,formatIpconfigRenew} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/shared-ui/v1/dhcp-commands.js";
+import {createPingAnimator} from "https://chaoli22000bzh.github.io/R2D3/distribution/portails/30.1.0/src/ping-animation-v29.js";
 
 const root=document.getElementById("dhcp-box-ch1");
 if(root){
