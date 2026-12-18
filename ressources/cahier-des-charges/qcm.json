@@ -27,6 +27,27 @@
           "correctAnswerId": "r0",
           "explanation": "Réponse : les besoins et contraintes.",
           "hint": "Relis la notion dans le chapitre."
+        },
+        {
+          "id": "q-4",
+          "text": "Un client souhaite faire installer un nouveau réseau informatique. Qui doit rédiger le cahier des charges ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "Le client, car il connaît ses besoins et ses attentes."
+            },
+            {
+              "id": "r1",
+              "text": "Le technicien, car il connaît le matériel et les solutions techniques."
+            },
+            {
+              "id": "r2",
+              "text": "Le chef de projet, car il analyse les besoins et organise le projet."
+            }
+          ],
+          "correctAnswerId": "r2",
+          "explanation": "Le client exprime ses besoins. Le chef de projet rédige le cahier des charges. Le technicien réalise le travail prévu.",
+          "hint": "Observe le schéma : qui transforme la demande du client en cahier des charges ?"
         }
       ]
     },
