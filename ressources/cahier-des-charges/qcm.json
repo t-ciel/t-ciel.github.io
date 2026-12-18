@@ -129,6 +129,189 @@
           "hint": "Relis la notion dans le chapitre."
         }
       ]
+    },
+    {
+      "id": "chapitre-4",
+      "title": "Je me teste : Urban Barber",
+      "shuffleQuestions": false,
+      "shuffleAnswers": true,
+      "questions": [
+        {
+          "id": "ub-1",
+          "text": "Un client souhaite réserver un rasage traditionnel avec Enzo un vendredi à 10 h. Que se passe-t-il ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "La réservation est acceptée."
+            },
+            {
+              "id": "r1",
+              "text": "La réservation est refusée car Enzo ne réalise pas cette prestation."
+            },
+            {
+              "id": "r2",
+              "text": "La réservation est refusée car Enzo ne travaille pas le vendredi."
+            },
+            {
+              "id": "r3",
+              "text": "La réservation est acceptée avec un supplément."
+            }
+          ],
+          "correctAnswerId": "r1",
+          "explanation": "§2.2 : Enzo ne réalise pas de rasage traditionnel.",
+          "hint": "Relis le tableau des particularités des coiffeurs (§2.2)."
+        },
+        {
+          "id": "ub-2",
+          "text": "Un client a rendez-vous à 16 h. À 14 h 30, il souhaite annuler son rendez-vous. Que doit-il faire ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "Utiliser le lien reçu par mail."
+            },
+            {
+              "id": "r1",
+              "text": "Attendre 16 h pour annuler."
+            },
+            {
+              "id": "r2",
+              "text": "Contacter le salon par téléphone."
+            },
+            {
+              "id": "r3",
+              "text": "Contacter Cybernet."
+            }
+          ],
+          "correctAnswerId": "r2",
+          "explanation": "§2.4 : moins de deux heures avant le rendez-vous, le client doit téléphoner.",
+          "hint": "Consulte la règle de modification et d’annulation (§2.4). Calcule le temps restant."
+        },
+        {
+          "id": "ub-3",
+          "text": "Urban Barber souhaite acheter une tablette supplémentaire pour gérer les réservations. Cet achat est-il prévu dans le projet ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "Oui, pour chaque coiffeur."
+            },
+            {
+              "id": "r1",
+              "text": "Oui, pour le responsable uniquement."
+            },
+            {
+              "id": "r2",
+              "text": "Oui, dans le budget d’hébergement."
+            },
+            {
+              "id": "r3",
+              "text": "Non, aucun achat de matériel supplémentaire n’est prévu."
+            }
+          ],
+          "correctAnswerId": "r3",
+          "explanation": "§4.2 : aucun achat de matériel supplémentaire n’est prévu.",
+          "hint": "Relis les ressources matérielles et logicielles (§4.2)."
+        },
+        {
+          "id": "ub-4",
+          "text": "Un client souhaite réserver un dégradé américain avec une taille de barbe. Quels seront le prix et la durée du rendez-vous ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "31 € pour 45 minutes."
+            },
+            {
+              "id": "r1",
+              "text": "28 € pour 45 minutes."
+            },
+            {
+              "id": "r2",
+              "text": "31 € pour 30 minutes."
+            },
+            {
+              "id": "r3",
+              "text": "33 € pour 45 minutes."
+            }
+          ],
+          "correctAnswerId": "r0",
+          "explanation": "§2.1 : la prestation dégradé américain + barbe coûte 31 € et dure 45 minutes.",
+          "hint": "Cherche la prestation combinée dans le tableau du §2.1."
+        },
+        {
+          "id": "ub-5",
+          "text": "Lucas souhaite connaître le nombre total de rendez-vous réalisés par le salon au cours du mois. Peut-il consulter directement ces statistiques ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "Oui, depuis son planning personnel."
+            },
+            {
+              "id": "r1",
+              "text": "Oui, depuis le tableau de bord."
+            },
+            {
+              "id": "r2",
+              "text": "Non, le tableau de bord est réservé au responsable."
+            },
+            {
+              "id": "r3",
+              "text": "Non, ces statistiques ne sont pas prévues."
+            }
+          ],
+          "correctAnswerId": "r2",
+          "explanation": "§2.6 : seul le responsable peut accéder au tableau de bord.",
+          "hint": "Relis le suivi de l’activité (§2.6). Qui peut consulter le tableau de bord ?"
+        },
+        {
+          "id": "ub-6",
+          "text": "Un samedi, un client souhaite réserver une coupe classique avec barbe à 17 h 30. Le créneau est libre. Peut-il réserver ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "Oui, car le salon est encore ouvert."
+            },
+            {
+              "id": "r1",
+              "text": "Non, car la prestation se terminerait après la fermeture."
+            },
+            {
+              "id": "r2",
+              "text": "Oui, car la prestation dure 30 minutes."
+            },
+            {
+              "id": "r3",
+              "text": "Non, car le salon ferme à 17 h."
+            }
+          ],
+          "correctAnswerId": "r1",
+          "explanation": "§2.1, §2.2 et §2.3 : la prestation dure 45 minutes et se terminerait à 18 h 15, après la fermeture.",
+          "hint": "Compare la durée de la prestation (§2.1), l’heure de fermeture le samedi (§2.2) et la règle de réservation (§2.3)."
+        },
+        {
+          "id": "ub-7",
+          "text": "Lors des tests, le technicien constate que les mails de confirmation ne sont pas envoyés. Le site peut-il être mis en service définitivement ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "Oui, si le planning fonctionne."
+            },
+            {
+              "id": "r1",
+              "text": "Oui, si le budget est respecté."
+            },
+            {
+              "id": "r2",
+              "text": "Oui, si les clients peuvent réserver."
+            },
+            {
+              "id": "r3",
+              "text": "Non, car tous les critères de réussite doivent être respectés."
+            }
+          ],
+          "correctAnswerId": "r3",
+          "explanation": "§5 : le contrôle CR05 doit être réussi avant la mise en service.",
+          "hint": "Consulte les critères de réussite (§5), notamment CR05, et les conditions de mise en service définitive."
+        }
+      ]
     }
   ]
 }
