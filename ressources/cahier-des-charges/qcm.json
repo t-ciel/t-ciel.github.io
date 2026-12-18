@@ -48,6 +48,27 @@
           "correctAnswerId": "r2",
           "explanation": "Le client exprime ses besoins. Le chef de projet rédige le cahier des charges. Le technicien réalise le travail prévu.",
           "hint": "Observe le schéma : qui transforme la demande du client en cahier des charges ?"
+        },
+        {
+          "id": "q-5",
+          "text": "Le cahier des charges a été validé par le client. Qui doit maintenant réaliser l’installation prévue ?",
+          "answers": [
+            {
+              "id": "r0",
+              "text": "Le chef de projet, car il a défini le travail à réaliser."
+            },
+            {
+              "id": "r1",
+              "text": "Le technicien, car il doit mettre en œuvre la solution prévue."
+            },
+            {
+              "id": "r2",
+              "text": "Le client, car il a choisi et validé la solution proposée."
+            }
+          ],
+          "correctAnswerId": "r1",
+          "explanation": "Le technicien réalise le travail prévu dans le cahier des charges validé par le client.",
+          "hint": "Observe le schéma : qui réalise le projet après la validation du cahier des charges ?"
         }
       ]
     },
