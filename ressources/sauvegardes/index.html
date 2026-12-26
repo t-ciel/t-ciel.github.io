@@ -1,1 +1,270 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Les sauvegardes | CIEL</title><meta name="description" content="Protéger et restaurer les données : cours et mission professionnelle interactive"><link rel="stylesheet" href="../cours-communs/v1/style.css"><link rel="stylesheet" href="../coursprint/v1/coursprint.css?v=200"></head><body data-app="backup"><header><div class="bar"><span></span><h1>Les sauvegardes</h1><nav class="actions" aria-label="Navigation"><a class="home" href="/" aria-label="Retour au portail" title="Retour au portail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg></a></nav></div></header><main><div class="visual-band"><div class="backup-hero"><span>💻<small>Documents</small></span><strong>→</strong><span>💽<small>Copie locale</small></span><strong>+</strong><span>☁️<small>Copie externalisée</small></span></div><small>Une sauvegarde doit pouvoir être restaurée après une panne.</small></div><details class="chapter" id="ch1"><summary>1. Pourquoi sauvegarder ?</summary><div class="inside"><section class="lesson"><h3>Les pertes de données</h3><p>Une erreur humaine, une panne matérielle, un vol ou un rançongiciel peuvent rendre des fichiers indisponibles. Une sauvegarde consiste à créer une copie exploitable pour récupérer les données.</p><p>Un RAID protège contre certaines défaillances de disques selon son niveau, mais ne remplace jamais une sauvegarde. La synchronisation peut propager rapidement une suppression accidentelle.</p></section><section class="lesson"><h3>La règle 3-2-1</h3><p>Un repère classique est de disposer de trois copies au total, sur deux types de supports, dont une copie hors site. Il est prudent d'ajouter une copie hors ligne ou immuable et de tester réellement les restaurations.</p><p>Les besoins dépendent de la valeur des données, des risques et du temps d'arrêt acceptable.</p></section></div></details><details class="chapter" id="ch2"><summary>2. Complète, différentielle, incrémentielle</summary><div class="inside"><section class="lesson"><h3>Sauvegarde complète</h3><p>Elle recopie tout le périmètre prévu. Elle peut occuper plus d'espace et prendre plus de temps, mais la restauration à partir d'une copie complète est relativement directe.</p><p>Les fichiers exclus et les fichiers ouverts doivent être pris en compte : une sauvegarde complète n'est pas automatiquement cohérente si les applications continuent d'écrire.</p></section><section class="lesson"><h3>Sauvegarde différentielle</h3><p>Elle conserve les changements depuis la dernière sauvegarde complète. Pour restaurer, il faut typiquement la complète puis la dernière différentielle.</p><p>Au fil des jours, les différentielles peuvent grossir puisque chacune contient les modifications intervenues depuis la complète.</p></section><section class="lesson"><h3>Sauvegarde incrémentielle</h3><p>Elle conserve les changements depuis la dernière sauvegarde de référence, généralement la précédente sauvegarde complète ou incrémentielle. Restaurer une version peut exiger la complète et toute la chaîne pertinente.</p><p>Les logiciels peuvent utiliser des mécanismes de blocs et des chaînes plus sophistiquées. Les exemples de ce cours sont volontairement simplifiés.</p></section></div></details><details class="chapter" id="ch3"><summary>3. Sauvegarder les bons éléments</summary><div class="inside"><section class="lesson"><h3>Fichiers, dossiers et bases de données</h3><p>Un simple fichier fermé peut être copié. Une base de données active demande souvent un export logique, un snapshot cohérent ou un outil compatible avec son moteur. Copier des fichiers ouverts ne garantit pas une restauration valide.</p><p>Il faut distinguer les données de l'utilisateur, les configurations, les clés et les dépendances applicatives. Une restauration doit être testée sur un environnement adapté.</p></section><section class="lesson"><h3>Robocopy et logiciels dédiés</h3><p>Robocopy permet de copier des arborescences sous Windows, par exemple avec des options de reprise et de journalisation. Attention à /MIR : la destination reflète aussi les suppressions de la source, ce qui peut être dangereux.</p><p>Un logiciel de sauvegarde spécialisé peut gérer historiques, rétention, chiffrement et alertes. Ce brouillon sera rapproché de ton document quand tu me l'enverras.</p></section></div></details><details class="chapter" id="ch4"><summary>4. Mission : restaurer après un incident</summary><div class="inside"><section class="lesson"><h3>Situation professionnelle</h3><p>Une petite entreprise effectue une sauvegarde complète le lundi et des sauvegardes différentielles ou incrémentielles les jours suivants. Un incident survient jeudi soir.</p><p>Choisis la stratégie, déclenche les copies puis restaure l'état désiré. L'exercice montre pourquoi une chaîne de sauvegardes doit rester intacte.</p></section><details class="exwrap"><summary>Je me teste : mission professionnelle</summary><div class="exercise" id="exercise-backup"><h3>Mission : retrouver les fichiers du jeudi</h3><p>Le lundi, une sauvegarde complète est effectuée. Les données changent mardi, mercredi et jeudi. Choisis une stratégie et découvre quelles copies restaurer après l'incident de jeudi soir.</p><div class="controls"><label>Stratégie <select id="backup-method"><option value="incremental">Complète + incrémentielles</option><option value="differential">Complète + différentielles</option></select></label></div><div class="stepboard" id="backup-timeline"></div><div class="controls"><button class="primary" id="backup-create">Créer la prochaine sauvegarde</button><button id="backup-restore">Restaurer au jeudi</button><button id="backup-reset">Recommencer</button></div><p class="response" id="backup-result" role="status">Commence par créer la sauvegarde complète du lundi.</p></div></details></div></details></main><footer>CIEL · Les sauvegardes · Brouillon pédagogique V0.1</footer><script src="../cours-communs/v1/exercices.js"></script><script src="../coursprint/v1/coursprint.js?v=200"></script><script>if(window.CoursPrint)CoursPrint.init({toolbar:'.actions',content:'main',title:"Les sauvegardes"});</script></body></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Les sauvegardes | CIEL</title><meta name="description" content="Protéger et restaurer les données : cours et mission professionnelle interactive"><link rel="stylesheet" href="../cours-communs/v1/style.css"><link rel="stylesheet" href="../coursprint/v1/coursprint.css?v=200"><style>.bar{display:flex;justify-content:space-between;gap:8px}.bar>span{display:none}.bar h1{text-align:left}
+main{max-width:1060px}body{font-size:17px}
+.lead,.ticket{background:linear-gradient(112deg,#0d2540,#104e61);color:#fff;border-radius:15px;padding:1.2em;line-height:1.45}
+.lead{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;margin-bottom:1em;padding:clamp(20px,4vw,48px)}
+.lead svg{width:100%;max-width:330px;justify-self:center}
+.lead h2{font-size:clamp(30px,4.2vw,49px);letter-spacing:-.03em;line-height:1.06;margin:.35em 0}
+.lead em{font-style:normal;color:#ffca72}.lead p,.ticket p{margin:0;line-height:1.5}
+small,.tag{font-weight:bold}.tag{font-size:.8em;color:#93e5d6;letter-spacing:.09em}
+.chapter{scroll-margin:10px}.chapter>summary{list-style:none;display:flex;align-items:center;gap:.65em;padding:.7em;background:var(--panel);line-height:1.25}
+.chapter>summary::-webkit-details-marker{display:none}
+.chapter>summary:after{content:'+';color:var(--accent);margin-left:auto;font-size:1.35em}
+.chapter[open]>summary:after{content:'−'}
+.chapter[open]>summary,.chapter>summary:hover{background:var(--soft)}
+.chapter>summary b{padding:.44em;border:2px solid currentColor;color:var(--accent);border-radius:9px;font-size:.8em}
+.chapter p{line-height:1.48;margin:.52em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.7em;margin:.9em 0}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:.9em;min-width:0}
+.card h3,.card h4,.ticket h3{margin:0 0 .4em;line-height:1.23;font-size:1.16em}.card h3,.card h4{color:var(--accent)}
+.tip{border-left:5px solid #e6a23e;background:var(--soft);padding:.8em 1em;margin:.9em 0;border-radius:0 9px 9px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#102840;color:#edfffc;padding:1em;border-radius:10px;line-height:1.55;font-size:.95em}
+.controls>*{min-width:0}select,button{max-width:100%;min-height:46px;font-weight:bold}select{width:100%;font-size:1em}
+label{display:block;font-weight:bold;margin:.55em 0}label select{margin-top:.25em;font-weight:normal}
+button:hover{border-color:var(--accent)}button[aria-pressed=true]{background:#126659;color:#fff;border-color:#126659}button[aria-pressed=true]:before{content:'✓ '}
+button:disabled{opacity:.55;cursor:default}
+.response:empty{display:none}.response.good{border-color:#28a17e}.response.warn{border-color:#ec9e38}
+.exwrap{border:2px solid var(--line)}.exwrap>summary{color:var(--accent)}.exercise details summary{cursor:pointer;color:var(--accent);font-weight:bold;padding:.55em 0}
+.stepboard{grid-template-columns:repeat(4,1fr)}.stepboard>div{padding:.55em;min-width:0}.stepboard small{font-size:.9em}
+.flow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35em;margin:.7em 0}
+.flow>strong{background:var(--soft);padding:.5em;border-radius:8px;width:80%}.flow span{font-weight:bold;color:var(--accent)}
+.split{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:.6em}.split strong{border:2px solid var(--line);border-radius:9px;padding:.6em}
+#project{font-size:14px;background:#215784;color:white;border:1px solid #649cc0;min-height:40px;padding:6px}
+.big main{max-width:1450px;font-size:clamp(21px,2vw,31px)}.big .lead,.big .chapter:not([open]){display:none}.big .chapter>summary,.big .lesson h3{font-size:1.18em}
+.big header{position:sticky;top:0;z-index:3}.big .chapter{scroll-margin:85px}
+@media(max-width:700px){body{font-size:16px}.lead{grid-template-columns:1fr}.lead svg{max-width:205px;margin-top:12px}.stepboard{grid-template-columns:1fr 1fr}.bar{flex-wrap:wrap}.bar h1{width:100%}.chapter>summary{font-size:18px}.exercise{overflow-wrap:anywhere}.flow>strong{width:100%}.actions{width:100%;justify-content:flex-end}.actions #project{margin-right:auto}.big header{position:static}}
+@media print{.lead,.exwrap,#ch6{display:none!important}.card,.lesson,.tip,.flow,pre{break-inside:avoid}.grid{display:block}.card{margin:.5em 0}.chapter,.inside{overflow:visible!important}.chapter>summary:after{display:none}body,main,.big main{font:12pt/1.35 Arial!important}main *{background:white!important;color:black!important;border-color:#888!important}.chapter>summary b{margin-right:8px;border:none}.chapter>summary{list-style:none}.chapter p{margin:.32em 0}.card{padding:.6em}.chapter .inside{padding:0!important}h3{break-after:avoid}}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:.9em;margin:1em 0}
+fieldset{min-width:0;padding:0;border:0;margin:0}legend{font-weight:bold;line-height:1.28;margin-bottom:.3em}
+fieldset label{display:flex;align-items:center;gap:.55em;padding:.6em;border:1px solid var(--line);border-radius:10px;font-weight:normal;line-height:1.35;cursor:pointer;min-height:48px}
+fieldset input{flex:none;width:1.2em;height:1.2em;accent-color:#147a68;margin:0}
+fieldset label:has(:checked){background:var(--soft);border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
+@media print{#ch4 .inside>p::after{content:" Pour chaque méthode, écris les jours nécessaires à la restauration.";font-weight:bold}}
+
+#cases{scroll-margin:90px}.inside>button{margin-top:1em}</style></head><body data-app="backup"><header><div class="bar"><span></span><h1>Les sauvegardes</h1><nav class="actions" aria-label="Navigation"><button id="project">Projection</button><a class="home" href="/" aria-label="Retour au portail" title="Retour au portail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg></a></nav></div></header><main><section class="lead">
+<div><span class="tag">CIEL · STOCKAGE</span><h2>Le fichier a disparu.<br><em>On le récupère ?</em></h2>
+<p>À 9 h, la comptable efface le dossier des factures. Le serveur fonctionne. Tous les disques aussi. Comment retrouver le dossier de 8 h ?</p></div>
+<svg viewBox="0 0 320 198" role="img" aria-label="Une horloge remonte le temps pour retrouver un dossier">
+<circle cx="160" cy="99" r="95" fill="#ffffff0b"/><circle cx="160" cy="99" r="77" fill="#ffffff0d"/>
+<path d="M66 141V60Q66 49 77 49H132L149 66H234Q247 66 247 80V144Z" fill="#e99c37"/>
+<g transform="rotate(7 159 99)"><rect x="98" y="34" width="116" height="118" rx="8" fill="#effaff"/><path d="M114 51h42m-42 14h82m-82 14h70" stroke="#7097a9" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M66 155L52 94Q50 84 63 84H246Q256 84 255 96L246 155Q245 166 232 166H80Q68 166 66 155" fill="#ffca72"/>
+<circle cx="231" cy="133" r="48" fill="#10374d"/><path d="M199 119a35 35 0 1 1 0 28M196 102l2 18 18-3M231 112v22l14 8" stroke="#8ff0d6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+</section>
+<details class="chapter" id="ch1"><summary><b>01</b>Retrouver un fichier perdu</summary><div class="inside"><p><b>Sauvegarder</b>, c’est garder une copie pour plus tard. <b>Restaurer</b>, c’est utiliser cette copie pour retrouver un fichier, un dossier ou une machine.</p>
+<div class="grid">
+<div class="card"><h3>8 h · Copie terminée</h3>Le dossier contient 30 factures. Une sauvegarde garde cette version.</div>
+<div class="card"><h3>8 h 45 · Nouvelle facture</h3>La comptable ajoute la facture 31. Elle n’a pas encore été sauvegardée.</div>
+<div class="card"><h3>9 h · Dossier effacé</h3>Le RAID fonctionne. Il enregistre aussi la suppression. La copie de 8 h est encore disponible.</div>
+</div>
+<section class="lesson"><h3>Quelle copie choisir ?</h3>
+<p>Choisis la dernière version correcte avant l’erreur. Restaure le dossier à un autre endroit. Ouvre les fichiers et vérifie leur contenu avant de remplacer quoi que ce soit.</p>
+<p>Une synchronisation peut effacer le même dossier sur plusieurs appareils. Vérifie si le service garde des versions plus anciennes.</p></section>
+<div class="tip">Un RAID peut maintenir l’accès aux fichiers si un disque tombe en panne. Pour revenir à 8 h, il faut une copie de 8 h.</div>
+<div data-mini="0"></div>
+</div></details>
+<details class="chapter" id="ch2"><summary><b>02</b>Comparer trois méthodes de sauvegarde</summary><div class="inside"><p>Le lundi, le studio sauvegarde 100 photos. Il ajoute 12 photos le mardi, 9 le mercredi et 14 le jeudi. Il ne modifie aucune ancienne photo.</p>
+<div class="grid">
+<div class="card"><h3>Complète</h3><b>Tout le dossier.</b><p>Chaque soir, on recopie toutes les photos.</p>Jeudi, on copie 135 photos. Pour retrouver le dossier de jeudi, cette copie suffit.</div>
+<div class="card"><h3>Différentielle</h3><b>Depuis la dernière complète.</b><p>Jeudi, on copie les ajouts de mardi, mercredi et jeudi.</p>12 + 9 + 14 = 35 photos. On restaure lundi puis jeudi.</div>
+<div class="card"><h3>Incrémentielle</h3><b>Depuis la dernière sauvegarde.</b><p>Jeudi, on copie les 14 nouvelles photos.</p>On restaure lundi, puis mardi, mercredi et jeudi dans cet ordre.</div>
+</div>
+<div class="tip">Le jour où une photo change, il faut aussi sauvegarder sa nouvelle version. Ici, on étudie une chaîne simple de copies.</div>
+<section class="lesson"><h3>Si la copie de mercredi manque</h3><p>Avec les différentielles, celle de jeudi contient aussi les ajouts de mercredi. Avec cette chaîne d’incrémentielles, tu ne peux plus retrouver les 135 photos à partir des copies restantes.</p></section>
+<div data-mini="1"></div>
+</div></details>
+<details class="chapter" id="ch3"><summary><b>03</b>Sauvegarder des fichiers, une base ou une machine</summary><div class="inside"><section class="lesson"><h3>Un dossier sous Windows</h3>
+<p>Un fichier <b>batch</b> contient une suite de commandes. Son nom se termine par <code>.bat</code>. Voici une ligne du fichier de la comptable.</p>
+<pre><code>robocopy "C:\Compta" "\\COLLECTE\PC-Compta\Compta" /E /R:2 /W:5</code></pre>
+<p>Lis la ligne de gauche à droite. <b>Robocopy</b> copie les fichiers du dossier <code>C:\Compta</code> vers le dossier du serveur <code>COLLECTE</code>.</p>
+<p><b>/E</b> inclut les sous-dossiers, même vides. En cas d’échec, <b>/R:2</b> autorise deux nouveaux essais. <b>/W:5</b> attend cinq secondes entre les essais.</p>
+<p>Sur un PC fixe, le planificateur de tâches peut lancer le batch le soir. Sur le portable, le commercial clique sur un raccourci quand il revient au bureau.</p>
+<div class="tip">Cette commande peut remplacer la copie d’un fichier modifié. Pour retrouver la version d’hier, garde des copies datées. Attention à <code>/MIR</code>. Cette option peut aussi supprimer des fichiers à destination.</div></section>
+<section class="lesson"><h3>Une base de données en service</h3>
+<p>Le logiciel de comptabilité écrit encore dans la base. Une simple copie des fichiers ouverts peut être inutilisable.</p>
+<div class="grid"><div class="card"><h4>1 · Exporter</h4>Avec l’outil de la base, crée un export cohérent. Tu obtiens ici des fichiers SQL.</div><div class="card"><h4>2 · Compresser</h4>Regroupe les fichiers SQL avec 7-Zip. Donne une date à l’archive. Copie-la sur un autre support.</div><div class="card"><h4>3 · Vérifier</h4>Ouvre l’archive. Importe les données dans une base de test. Vérifie les dernières factures.</div></div></section>
+<section class="lesson"><h3>Une machine virtuelle (VM)</h3><p>Une VM est un ordinateur qui fonctionne sur une machine physique appelée <b>hôte</b>. Pour redémarrer tout le serveur, on peut sauvegarder la VM avec ses disques et ses réglages.</p>
+<p>Un logiciel comme <b>Veeam Backup &amp; Replication</b> permet de sauvegarder des VM en fonctionnement. Il faut prévoir une sauvegarde adaptée aux applications actives, surtout aux bases de données.</p>
+<p>Pour retrouver un seul document, on peut extraire le fichier d’une sauvegarde compatible. Pour relancer tout le service, il faut un hôte disponible et assez de place.</p></section>
+<div data-mini="2"></div>
+</div></details>
+<details class="chapter" id="ch4"><summary><b>04</b>Atelier · Retrouver les photos du jeudi</summary><div class="inside"><p>Jeudi soir, le disque tombe en panne juste après la sauvegarde. Retrouve les 135 photos. Le lundi, il y en avait 100. Le studio en a ajouté 12 mardi, 9 mercredi et 14 jeudi. Dans le tableau, une unité représente une photo.</p>
+<div class="exercise" id="exercise-backup" data-coursprint-exclude>
+<label>Choisis une méthode<select id="backup-method"><option value="incremental">Complète + incrémentielles</option><option value="differential">Complète + différentielles</option></select></label>
+<p>Crée les quatre copies. Puis sélectionne seulement les jours nécessaires pour restaurer le dossier.</p>
+<div class="stepboard" id="backup-timeline"></div>
+<div class="controls"><button class="primary" id="backup-create">Créer la prochaine sauvegarde</button><button id="backup-reset">Recommencer</button></div>
+<p class="response" id="backup-result" role="status"></p>
+<div id="pick" hidden><div class="controls" id="days"></div><button class="primary" id="backup-restore">Restaurer le dossier</button>
+<details><summary>Un indice</summary><p id="clue"></p></details></div>
+</div>
+<div class="tip">Pour choisir une méthode, compare la place utilisée et le nombre de copies à lire pour restaurer le dossier.</div>
+</div></details>
+<details class="chapter" id="ch5"><summary><b>05</b>Choisir où et quand sauvegarder</summary><div class="inside"><section class="lesson"><h3>La règle 3-2-1</h3>
+<div class="grid"><div class="card"><h4>3 copies en tout</h4>Le fichier d’origine et deux copies de sauvegarde.</div><div class="card"><h4>2 types de supports</h4>Par exemple, des disques et des bandes magnétiques.</div><div class="card"><h4>1 copie hors site</h4>Dans un autre bâtiment éloigné ou chez un hébergeur.</div></div>
+<p>Débranche une copie après la sauvegarde ou utilise un stockage <b>immuable</b>. Pendant la durée prévue, personne ne peut modifier ni effacer cette copie. C’est utile si un rançongiciel bloque les fichiers.</p>
+<p>Un serveur hébergé dans le cloud a lui aussi besoin de sauvegardes. Il peut envoyer ses copies vers l’entreprise ou vers un autre stockage distant. Vérifie les droits d’accès et le temps de transfert.</p></section>
+<section class="lesson"><h3>Combien de travail peut-on perdre ?</h3>
+<p>Le serveur tombe en panne à 16 h. La dernière copie date de midi. Il peut manquer quatre heures de travail. Si le client accepte de perdre une heure au maximum, il faut des copies plus fréquentes.</p>
+<p>La <b>fréquence</b> indique quand on copie. La <b>rétention</b> indique combien de temps on garde les copies. La règle 3-2-1 ne fixe ni l’une ni l’autre.</p></section>
+<section class="lesson"><h3>Un exemple en banque</h3>
+<p>Les comptables peuvent demander le dossier de la clôture du trimestre dernier. Sept copies quotidiennes ne suffisent pas.</p>
+<div class="grid"><div class="card"><h4>Pour les erreurs récentes</h4>Garder une copie complète chaque soir pendant sept jours.</div><div class="card"><h4>Pour les clôtures</h4>Garder aussi une copie complète à chaque fin de mois pendant douze mois. Conserver celle de fin d’année au moins jusqu’à la clôture suivante.</div></div>
+<p>Cette organisation facilite le choix d’une date. Elle demande beaucoup de place. On peut garder les copies récentes sur place et les copies conservées longtemps à distance.</p></section>
+<section class="lesson"><h3>En combien de temps faut-il redémarrer ?</h3>
+<p>Après un incendie, les sauvegardes distantes sont intactes. Mais les serveurs ont brûlé. Sur quelle machine vas-tu restaurer les données ?</p>
+<p>Un <b>plan de reprise d’activité</b> précise qui intervient, quel matériel utiliser et quel service relancer en premier. Un test de restauration permet de mesurer le temps nécessaire.</p></section>
+<div data-mini="3"></div>
+</div></details>
+<details class="chapter" id="ch6" data-coursprint-exclude><summary><b>06</b>Mission · Remettre une petite entreprise au travail</summary><div class="inside"><p>Chez <b>Atelier Ouest</b>, chacun garde ses fichiers sur son PC. Il n’y a pas de serveur de fichiers partagé. Les PC fixes de la comptabilité et du secrétariat copient leurs dossiers à 18 h. Le commercial revient au bureau avec son portable. Il y lance la copie de son profil (ses fichiers et ses réglages).</p>
+<details class="exwrap" open><summary>Voir le trajet des copies</summary><div class="exercise">
+<div class="flow">
+<strong>PC comptable · PC secrétariat · Portable commercial</strong>
+<span>↓ Fichiers batch</span><strong>Serveur A · Collecte des fichiers</strong>
+<span>↓ Chaque soir à 19 h</span><strong>Serveur B · Copies datées sur 7 jours</strong>
+<div class="split"><span>↙ À 20 h</span><span>↘ À 21 h</span><strong>Serveur distant chez le dirigeant</strong><strong>Cloud · Copie protégée pendant 30 jours</strong></div>
+</div>
+<p>Les serveurs A et B sont au bureau. Les deux copies distantes partent du serveur B. Seules les personnes autorisées peuvent y accéder.</p>
+</div></details>
+<div class="exercise" id="cases"><div class="ticket" tabindex="-1"><span class="tag" id="number"></span><h3 id="subject"></h3><p id="issue"></p></div>
+<div id="fields"></div><div class="controls"><button class="primary" id="verify">Vérifier mes choix</button><button id="again">Recommencer la mission</button></div>
+<div class="response" id="feedback" role="status"></div>
+<details id="aid"><summary>Un indice</summary><p></p></details>
+<details id="key" hidden><summary>Voir la solution expliquée</summary><p></p></details>
+</div>
+</div></details>
+</main><footer>CIEL · Les sauvegardes · Version 1.0</footer><script src="../cours-communs/v1/exercices.js"></script><script src="../coursprint/v1/coursprint.js?v=200"></script><script>if(window.CoursPrint)CoursPrint.init({toolbar:'.actions',content:'main',title:"Les sauvegardes"});</script><script>
+(()=>{
+const el=id=>document.getElementById(id);
+const chapters=[...document.querySelectorAll('main>.chapter')];
+const project=el('project');
+function show(c){
+ chapters.forEach(x=>x.open=x===c);
+ requestAnimationFrame(()=>c.scrollIntoView({block:'start'}));
+}
+chapters.forEach((c,i)=>{
+ c.ontoggle=()=>{if(c.open)show(c);else if(!chapters.some(x=>x.open))setBig(false)};
+ const btn=document.createElement('button');
+ btn.dataset.coursprintExclude='';
+ btn.textContent=i===5?'Retour au début':'Chapitre suivant ›';
+ btn.onclick=()=>{location.hash=chapters[(i+1)%6].id;show(chapters[(i+1)%6])};
+ c.querySelector('.inside').append(btn);
+});
+function setBig(on){
+ document.body.classList.toggle('big',on);
+ project.textContent=on?'Quitter la projection':'Projection';
+ if(on)show(chapters.find(c=>c.open)||chapters[0]);
+}
+project.onclick=()=>setBig(!document.body.classList.contains('big'));
+function jump(){const c=chapters.find(x=>x.id===location.hash.slice(1));if(c)show(c)}
+window.addEventListener('hashchange',jump);jump();
+const mini=[
+ ['Combien de factures retrouves-tu dans la copie de 8 h ?',['31','30','Aucune'],1,'La facture 31 a été créée à 8 h 45. La copie de 8 h contient les 30 premières.'],
+ ['Mercredi, combien de photos contient la différentielle ?',['9','121','21'],2,'Depuis lundi, on a ajouté 12 puis 9 photos. La différentielle contient 12 + 9 = 21 photos.'],
+ ['Le logiciel écrit encore dans la base. Que fais-tu avant de lancer 7-Zip ?',['Je crée un export avec l’outil de la base.','Je copie les fichiers ouverts.','Je renomme le dossier.'],0,'Un export cohérent permet de retrouver les données. Compresser les fichiers ouverts ne suffit pas.'],
+ ['On garde une copie chaque soir pendant sept jours. Comment retrouver la clôture du trimestre dernier ?',['Faire trois copies ce soir.','Garder aussi une copie de chaque fin de trimestre pendant un an.','Ajouter un disque au RAID.'],1,'Il faut garder une version de la bonne date. Multiplier les copies récentes ne permet pas de remonter dans le temps.']
+];
+document.querySelectorAll('[data-mini]').forEach(root=>{
+ const [q,choices,ok,why]=mini[root.dataset.mini];
+ root.innerHTML='<details class="exwrap"><summary>Je me teste</summary><div class="exercise"><b>'+q+'</b><div class="controls"></div><div class="response" role="status"></div></div></details>';
+ choices.forEach((x,i)=>{
+ const b=document.createElement('button');b.textContent=x;
+ b.onclick=()=>{const r=root.querySelector('.response');r.textContent=(ok===i?'Bravo ! ':'Essaie encore. ')+why;r.className='response '+(ok===i?'good':'warn')};
+ root.querySelector('.controls').append(b);
+ });
+});
+// Conserver les calculs et la chronologie de l’activité commune.
+const method=el('backup-method'),create=el('backup-create'),restore=el('backup-restore');
+const originalRestore=restore.onclick;
+const days=['Lundi','Mardi','Mercredi','Jeudi'];
+let count=0;
+const picks=days.map(day=>{
+ const b=document.createElement('button');b.textContent=day;
+ b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));say('backup-result','Vérifie ta sélection puis lance la restauration.')};
+ el('days').append(b);return b;
+});
+function resetLab(){
+ count=0;el('pick').hidden=true;create.disabled=false;
+ picks.forEach(b=>b.setAttribute('aria-pressed','false'));
+ el('clue').textContent=method.value==='incremental'?'Pars de lundi. Chaque jour contient seulement les nouvelles photos de ce jour.':'La copie de jeudi contient déjà les ajouts de mardi et mercredi. Commence par la copie complète.';
+ el('pick').querySelector('details').open=false;
+}
+el('backup-reset').addEventListener('click',resetLab);resetLab();
+create.addEventListener('click',()=>{
+ count++;if(count===4){create.disabled=true;el('pick').hidden=false;say('backup-result','Les quatre copies sont prêtes. Sélectionne les jours utiles.')}
+});
+restore.onclick=()=>{
+ const selected=picks.map(b=>b.getAttribute('aria-pressed')==='true');
+ const inc=method.value==='incremental';
+ const missing=days.findIndex((_,i)=>!selected[i]&&(inc||i===0||i===3));
+ if(missing>=0){say('backup-result','Il manque la copie de '+days[missing].toLowerCase()+'. '+(missing===0?'Elle contient les 100 premières photos.':inc?'Chaque jour ajoute des photos différentes.':'Elle contient tous les ajouts depuis lundi.'),false);return}
+ if(!inc&&(selected[1]||selected[2])){say('backup-result','Tu peux retirer des copies. La différentielle de jeudi contient déjà tous les ajouts depuis lundi.',false);return}
+ originalRestore();
+ el('backup-result').textContent='Réussi ! Tu retrouves les 135 photos. '+(inc?'Lundi + mardi + mercredi + jeudi donnent 100 + 12 + 9 + 14 photos.':'Lundi + jeudi donnent 100 + 35 photos. La différentielle contient déjà les ajouts des trois jours.')+' Change de méthode pour comparer.';
+};
+// Chaque choix incorrect renvoie à un élément précis du cas.
+const cases=[
+ ['Le portable revient au bureau','À midi, le commercial revient avec ses nouveaux devis. Il repart à 14 h avec son portable. Ce PC ne lance aucune copie automatique.',
+ ['Quand lancer la copie ?',['À 18 h depuis la route','À midi, sur le Wi-Fi du bureau','Demain matin'],1,'Le portable doit être connecté au réseau du bureau. Le commercial clique sur son raccourci avant de partir déjeuner.'],
+ ['Où copier le profil utilisateur ?',['Sur le même portable','Directement sur le serveur B','Sur le serveur A'],2,'Le serveur A reçoit les fichiers des trois PC. Le serveur B les sauvegarde à 19 h.'],
+ 'Regarde à quelle heure le commercial repart. Suis la première flèche du schéma.'],
+ ['Un dossier vient de disparaître','Mardi à 10 h, la comptable efface ses factures. La copie du lundi soir est correcte. Elle veut retrouver les fichiers tout de suite sur son PC. Utilise une copie datée du bureau.',
+ ['Quelle copie utiliser ?',['Serveur B, lundi à 19 h','Serveur B, mardi à 19 h','Copie du vendredi précédent'],0,'Lundi à 19 h est la dernière copie datée avant la suppression. Mardi à 19 h est encore à venir.'],
+ ['Comment vérifier les factures ?',['Remplacer tout le PC','Restaurer dans un autre dossier et ouvrir les factures','Attendre la copie du soir'],1,'Un dossier séparé permet de vérifier les factures sans écraser les autres fichiers.'],
+ 'Choisis la copie locale la plus récente avant mardi à 10 h.'],
+ ['Le portable a été volé','Le commercial a copié son profil lundi à midi. Le serveur B a terminé sa copie lundi soir. Mardi à 9 h, il modifie un devis chez un client. On lui vole le portable à 10 h. Aucun autre envoi n’a eu lieu.',
+ ['Où restaurer le profil après avoir signalé le vol ?',['Sur le portable volé','Sur le PC de la comptable','Sur un portable de remplacement préparé pour lui'],2,'Le technicien prépare un portable de remplacement. Il restaure le profil du commercial depuis la copie du lundi.'],
+ ['Quelle version du devis peut-on retrouver ?',['La version du lundi midi','La version du mardi à 9 h'],0,'La modification du mardi est restée sur le portable. Le bureau ne l’a jamais reçue.'],
+ 'La copie du soir reprend les fichiers déjà reçus par le serveur A.'],
+ ['Les fichiers sont bloqués','Un rançongiciel a chiffré les PC et les deux serveurs du bureau. Le technicien a isolé les machines. La copie distante du dirigeant est aussi touchée. La copie cloud de dimanche a été contrôlée. Elle est saine.',
+ ['Quelle source choisir ?',['Le serveur B','La copie cloud de dimanche','Le serveur du dirigeant'],1,'La copie protégée du dimanche a été vérifiée. Les autres copies sont touchées.'],
+ ['Où faire le premier essai ?',['Sur une machine saine et isolée','Sur le PC encore infecté'],0,'Commence sur une machine saine, isolée du réseau touché. Vérifie les fichiers avant la remise en service.'],
+ 'Cherche la copie qui a été contrôlée. Évite de la remettre sur un poste infecté.'],
+ ['Un incendie a détruit le bureau','Dans un autre scénario, un incendie détruit tous les PC et les deux serveurs locaux à 20 h 30. La copie du jour chez le dirigeant est terminée et vérifiée. Celle du cloud date de la veille.',
+ ['Quelle est la dernière copie disponible ?',['Le cloud de la veille','Le serveur A','Le serveur distant du dirigeant'],2,'La copie distante de 20 h est terminée. Celle prévue à 21 h n’a pas eu lieu.'],
+ ['La comptabilité doit repartir en premier. Que prépares-tu ?',['Un PC de remplacement avec le logiciel comptable','Le PC détruit','Une nouvelle sauvegarde du serveur A'],0,'Il faut une machine disponible et le bon logiciel. Restaure les données puis fais vérifier les factures par la comptable.'],
+ 'Compare 20 h 30 aux deux horaires du schéma. Quel matériel reste au bureau ?']
+];
+let pos,tries,success;
+function loadCase(i){
+ pos=i;tries=0;success=false;
+ const [title,issue,a,b,hint]=cases[i];
+ el('number').textContent='ATELIER OUEST   /   '+(i+1)+' sur '+cases.length;
+ el('subject').textContent=title;el('issue').textContent=issue;
+ el('aid').querySelector('p').textContent=hint;
+ el('key').querySelector('p').textContent=[a,b].map(x=>x[1][x[2]]+'. '+x[3]).join(' ');
+ el('key').hidden=true;el('aid').open=el('key').open=false;
+ el('verify').textContent='Vérifier mes choix';say('feedback','');
+ el('fields').replaceChildren();
+ [a,b].forEach(([q,opts],j)=>{
+ const group=document.createElement('fieldset');
+ const legend=document.createElement('legend');legend.textContent=q;group.append(legend);
+ opts.forEach((text,k)=>{
+ const l=document.createElement('label'),radio=document.createElement('input');
+ radio.type='radio';radio.name='choice'+j;radio.value=String(k);
+ radio.onchange=()=>{say('feedback','');el('key').open=false};
+ l.append(radio,document.createTextNode(text));group.append(l);
+ });
+ el('fields').append(group);
+ });
+}
+function next(i){loadCase(i);document.querySelector('.ticket').focus({preventScroll:true});el('cases').scrollIntoView({block:'start'})}
+el('again').onclick=()=>next(0);
+el('verify').onclick=()=>{
+ if(success){next((pos+1)%cases.length);return}
+ const fields=[...el('fields').querySelectorAll('fieldset')];
+ if(fields.some(s=>!s.querySelector(':checked'))){say('feedback','Choisis une réponse pour chaque question.',false);return}
+ const notes=fields.map((s,i)=>{
+ const row=cases[pos][2+i];const ok=Number(s.querySelector(':checked').value)===row[2];
+ return {ok,msg:(ok?'Correct. ':'À revoir. ')+row[3]};
+ });
+ success=notes.every(n=>n.ok);
+ say('feedback',notes.map(n=>n.msg).join('\n\n')+(success&&pos===cases.length-1?'\n\nMission réussie ! Tu as traité les cinq demandes.':''),success);
+ if(success){
+ fields.forEach(s=>s.disabled=true);el('key').hidden=true;el('aid').open=false;
+ el('verify').textContent=pos===cases.length-1?'Refaire la mission':'Demande suivante ›';
+ }else if(++tries>=2)el('key').hidden=false;
+ el('feedback').scrollIntoView({block:'nearest'});
+};
+loadCase(0);
+})();
+</script></body></html>
